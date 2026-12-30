@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | Everyday Shopping Made Easy</title>
+  <meta name="description" content="ShopEase is a demo online store built with HTML, CSS and JavaScript.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="logo">🛍️ Shop<span>Ease</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button type="button" class="cart-button" id="cart-open">🛒 Cart <span class="badge" id="cart-count">0</span></button>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Electronics · Fashion · Accessories · Home</p>
+        <h1>Everyday essentials, delivered with ease.</h1>
+        <p>Browse a small, hand-picked demo collection and try the full shopping flow.</p>
+        <a href="#products" class="button light">Shop Now →</a>
+      </div>
+    </section>
+
+    <section class="container products-section" id="products" aria-labelledby="products-title">
+      <h2 id="products-title">Our Products</h2>
+      <div class="toolbar">
+        <label class="sr-only" for="search">Search products by name</label>
+        <input type="search" id="search" placeholder="🔍 Search products by name">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p class="result-count" id="result-count" role="status"></p>
+      <ul class="product-grid" id="product-grid"></ul>
+      <p class="no-results" id="no-results" hidden>No products match your search.</p>
+    </section>
+
+    <section class="container about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this store</h2>
+      <p>ShopEase is a demo project. Products and prices are made up, and no real orders or payments are processed.</p>
+    </section>
+  </main>
+
+  <footer>ShopEase demo · InternCircle Project 05 · Famitha Banu N</footer>
+
+  <!-- Shopping cart -->
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-head">
+      <h2 id="cart-title">Your Cart</h2>
+      <button type="button" class="close" data-close aria-label="Close cart">✕</button>
+    </div>
+    <p class="empty" id="empty-cart">🛒<br>Your cart is empty.<br>Add something you like.</p>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-summary" id="cart-summary">
+      <p><span>Subtotal</span><span id="subtotal"></span></p>
+      <p><span>Delivery</span><span>Free</span></p>
+      <p class="total"><span>Total</span><span id="total"></span></p>
+      <button type="button" class="button wide" id="checkout-button">Checkout Preview</button>
+    </div>
+  </dialog>
+
+  <!-- Checkout preview -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h2 id="checkout-title">Checkout Preview</h2>
+      <button type="button" class="close" data-close aria-label="Close checkout">✕</button>
+    </div>
+
+    <div id="checkout-view">
+      <ul class="order-list" id="order-list"></ul>
+      <div class="cart-summary">
+        <p><span>Subtotal</span><span id="order-subtotal"></span></p>
+        <p class="total"><span>Total</span><span id="order-total"></span></p>
+      </div>
+      <form id="checkout-form" novalidate>
+        <label for="name">Full name</label>
+        <input type="text" id="name" autocomplete="name" maxlength="60" aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" maxlength="100" aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+        <p class="note">Demo only. No payment is taken and your details are not stored or sent.</p>
+        <button type="submit" class="button wide">Place Demo Order</button>
+      </form>
+    </div>
+
+    <div id="success-view" class="success" hidden>
+      <p class="tick">✅</p>
+      <h3>Demo order confirmed!</h3>
+      <p id="success-text"></p>
+      <button type="button" class="button" data-close>Continue Shopping</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
